@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "883497601113",
+    "project_id": "hakemelzman",
+    "storage_bucket": "hakemelzman.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:883497601113:android:67b534f19a30d8da34c948",
+        "android_client_info": {
+          "package_name": "com.example.hakeem_elzaman"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAbZxVpfLAJ8iqOnWKkCrqpXWO6Jub8UWg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
