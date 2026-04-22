@@ -1,5 +1,6 @@
 import 'package:google_generative_ai/google_generative_ai.dart';
 import '../constants.dart';
+import '../models/biography.dart';
 
 class GeminiService {
   late final GenerativeModel _model;
@@ -12,7 +13,7 @@ class GeminiService {
     );
   }
 
-  Future<String?> getBiography(String characterName) async {
+  Stream<Biography> getBiographyStream(String characterName) async* {
     try {
       final prompt = '''
 أنت مؤرخ عربي وخبير في الشخصيات التاريخية. 
@@ -24,10 +25,17 @@ class GeminiService {
 اكتب النص بتنسيق Markdown ليكون مقروءًا ومميزًا. إذا كان الاسم غير معروف لك أو ليس طابعًا لشخصية تاريخية، فاعتذر بلباقة موضحاً أنك غير متأكد من هذه الشخصية.
 ''';
       final content = [Content.text(prompt)];
-      final response = await _model.generateContent(content);
-      return response.text;
+      final responseStream = _model.generateContentStream(content);
+      
+      String fullText = '';
+      await for (final chunk in responseStream) {
+        if (chunk.text != null) {
+          fullText += chunk.text!;
+          yield Biography(content: fullText);
+        }
+      }
     } catch (e) {
-      return 'عذراً، حدث خطأ أثناء الاتصال بالذكاء الاصطناعي.\nالخطأ: $e\n';
+      yield Biography(content: 'عذراً، حدث خطأ أثناء الاتصال بالذكاء الاصطناعي.\nالخطأ: $e\n');
     }
   }
 }
