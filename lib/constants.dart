@@ -1,5 +1,5 @@
-class Constants {
-  // TODO: قم بتبديل السلسلة النصية أدناه بـ API Key الخاص بك.
-  static const String geminiApiKey = 'AIzaSyDQFKATZ1HbYfpFh-s2LpGrF7JQ2E-dtA8';
-}
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
+class Constants {
+  static String get geminiApiKey => dotenv.env['GEMINI_API_KEY'] ?? '';
+}
