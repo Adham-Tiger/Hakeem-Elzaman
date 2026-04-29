@@ -7,7 +7,10 @@ environment:
   sdk: ^3.8.1
 
 dependencies:
+  cloud_firestore: ^5.6.6
   equatable: ^2.0.8
+  firebase_auth: ^5.5.1
+  firebase_core: ^3.13.1
   flutter:
     sdk: flutter
   flutter_bloc: ^9.1.1

@@ -1,11 +1,13 @@
 import 'package:hive/hive.dart';
 
 class ChatHistory {
+  final String? id; // Firestore document ID (null for local Hive entries)
   final String title;
   final String content;
   final DateTime date;
 
   ChatHistory({
+    this.id,
     required this.title,
     required this.content,
     required this.date,

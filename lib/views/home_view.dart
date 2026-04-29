@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:hakeem_elzaman/controllers/auth_cubit.dart';
 
 import '../controllers/home_cubit.dart';
 import '../controllers/home_state.dart';
@@ -43,6 +44,14 @@ class _HomeViewContentState extends State<_HomeViewContent> {
             pinned: true,
             backgroundColor: const Color(0xFF8B5E34),
             elevation: 0,
+            actions: [
+              IconButton(
+                icon: const Icon(Icons.logout, color: Colors.white),
+                onPressed: () {
+                  context.read<AuthCubit>().signOut();
+                },
+              ),
+            ],
             flexibleSpace: FlexibleSpaceBar(
               centerTitle: true,
               title: Text(

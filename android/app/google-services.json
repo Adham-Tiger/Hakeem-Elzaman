@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "525939198182",
+    "firebase_url": "https://hakeemelzamanapp-default-rtdb.firebaseio.com",
+    "project_id": "hakeemelzamanapp",
+    "storage_bucket": "hakeemelzamanapp.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:525939198182:android:3d95fc852bbd292e2a1327",
+        "android_client_info": {
+          "package_name": "com.example.hakeem_elzaman"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBCvibu0PUGhJ27jBIitwyIbLdnwS0lZuA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,32 +1,39 @@
 import 'package:google_generative_ai/google_generative_ai.dart';
+
 import '../constants.dart';
 import '../models/biography.dart';
 
 class GeminiService {
-  late final GenerativeModel _model;
+  GenerativeModel? _model;
 
-  GeminiService() {
-    // We use the gemini-1.5-flash model which is the fast and default robust model
-    _model = GenerativeModel(
+  GenerativeModel _getModel() {
+    final apiKey = Constants.geminiApiKey;
+    if (apiKey.isEmpty) {
+      throw Exception(
+        'مفتاح Gemini غير موجود. أضف GEMINI_API_KEY في ملف .env ثم أعد تشغيل التطبيق بالكامل.',
+      );
+    }
+
+    return _model ??= GenerativeModel(
       model: 'gemini-flash-latest',
-      apiKey: Constants.geminiApiKey,
+      apiKey: apiKey,
     );
   }
 
   Stream<Biography> getBiographyStream(String characterName) async* {
     try {
       final prompt = '''
-أنت مؤرخ عربي وخبير في الشخصيات التاريخية. 
+أنت مؤرخ عربي وخبير في الشخصيات التاريخية.
 اكتب سيرة ذاتية مفصلة ولكن موجزة عن "$characterName".
 يجب أن تتضمن السيرة:
 - نبذة عن حياته/نشأته.
 - أهم إنجازاته.
 - وفاته وإرثه.
-اكتب النص بتنسيق Markdown ليكون مقروءًا ومميزًا. إذا كان الاسم غير معروف لك أو ليس طابعًا لشخصية تاريخية، فاعتذر بلباقة موضحاً أنك غير متأكد من هذه الشخصية.
+اكتب النص بتنسيق Markdown ليكون مقروءا ومميزا. إذا كان الاسم غير معروف لك أو ليس تابعا لشخصية تاريخية، فاعتذر بلباقة موضحا أنك غير متأكد من هذه الشخصية.
 ''';
       final content = [Content.text(prompt)];
-      final responseStream = _model.generateContentStream(content);
-      
+      final responseStream = _getModel().generateContentStream(content);
+
       String fullText = '';
       await for (final chunk in responseStream) {
         if (chunk.text != null) {
@@ -35,7 +42,9 @@ class GeminiService {
         }
       }
     } catch (e) {
-      yield Biography(content: 'عذراً، حدث خطأ أثناء الاتصال بالذكاء الاصطناعي.\nالخطأ: $e\n');
+      yield Biography(
+        content: 'عذرا، حدث خطأ أثناء الاتصال بالذكاء الاصطناعي.\nالخطأ: $e\n',
+      );
     }
   }
 }
